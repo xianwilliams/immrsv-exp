@@ -357,6 +357,9 @@ export default function Experience({ content }: { content: SiteContent }) {
                   className={`about-layout${home.about.photos.length ? "" : " about-layout--text-only"}`}
                   data-reveal
                 >
+                  {home.about.caption && (
+                    <p className="mono about-caption">{home.about.caption}</p>
+                  )}
                   <div className="about-heading">
                     <h2 id="about-title">
                       <TypedHeading>
@@ -369,9 +372,6 @@ export default function Experience({ content }: { content: SiteContent }) {
                         )}
                       </TypedHeading>
                     </h2>
-                    {home.about.caption && (
-                      <p className="mono about-caption">{home.about.caption}</p>
-                    )}
                   </div>
                   <div className="about-copy">
                     {home.about.paragraphs.map((paragraph, index) => (
