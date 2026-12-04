@@ -169,6 +169,7 @@ export function normalizeContent(value: unknown): SiteContent {
         roles: strings(project.roles),
         body: strings(project.body),
         credit: text(project.credit),
+        video: link(record(record(project.video).asset).url) || undefined,
         link: link(project.link),
         seoTitle: text(project.seoTitle),
         seoDescription: text(project.seoDescription),

@@ -2,7 +2,8 @@ body {
   background: #151515;
 }
 .page-frame {
-  margin-inline: 12px;
+  --frame-inset: 12px;
+  margin-inline: var(--frame-inset);
   background: var(--paper);
   border-radius: 0 0 22px 22px;
   overflow: clip;
@@ -14,17 +15,18 @@ body {
     animation-range: 0px 240px;
   }
   @keyframes page-border-reveal {
+    /* Reveal the gutter without changing line wraps or anchor positions. */
     from {
-      margin-inline: 0;
+      box-shadow: 0 0 0 var(--frame-inset) var(--paper);
     }
     to {
-      margin-inline: 12px;
+      box-shadow: 0 0 0 0 var(--paper);
     }
   }
 }
 @media (max-width: 599px) {
   .page-frame {
-    margin-inline: 6px;
+    --frame-inset: 6px;
     border-radius: 0 0 14px 14px;
   }
 }

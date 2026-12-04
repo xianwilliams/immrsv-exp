@@ -145,8 +145,17 @@ export const project = defineType({
         }),
       ],
       description:
-        "Drag to reorder. The first photo becomes the large lead image on the case-study page. All photos can be enlarged by visitors.",
+        "Drag to reorder. The first photo leads the case-study page. Desktop visitors can enlarge photos; mobile visitors swipe through them.",
       validation: (rule) => rule.required().min(1).max(60),
+    }),
+    defineField({
+      name: "video",
+      title: "Case-study video",
+      type: "file",
+      group: "images",
+      options: { accept: "video/mp4" },
+      description:
+        "Optional MP4 shown below the project overview with playback controls. Upload a web-optimized video.",
     }),
     defineField({
       name: "seoTitle",

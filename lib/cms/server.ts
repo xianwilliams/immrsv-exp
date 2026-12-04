@@ -2,6 +2,7 @@ import { cache } from "react";
 import { defaultContent } from "./defaults";
 import { normalizeContent } from "./normalize";
 import type { SiteContent } from "./types";
+import { applyRoundThree } from "./round-three";
 
 const image = `{...,asset->{_id,url,metadata{dimensions}}}`;
 const query = `{
@@ -13,14 +14,16 @@ const query = `{
     work{...,featuredProjects[]->{slug}}
   },
   "projects": *[_type == "project" && enabled != false && defined(slug.current)] | order(_createdAt asc)[0...500]{...,
-    coverImage${image},popupGallery[]${image},gallery[]${image}
+    coverImage${image},popupGallery[]${image},gallery[]${image},video{asset->{url}}
   }
 }`;
 
 export const getSiteContent = cache(async (): Promise<SiteContent> => {
   const project = process.env.SANITY_PROJECT_ID?.trim();
   const dataset = process.env.SANITY_DATASET?.trim();
-  if (!project && !dataset) return defaultContent;
+  // The offline demo mirrors the approved revision. Connected CMS content is
+  // always authoritative; there is no production content override.
+  if (!project && !dataset) return applyRoundThree(defaultContent);
   if (
     !project ||
     !dataset ||

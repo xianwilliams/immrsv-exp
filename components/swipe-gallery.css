@@ -1,0 +1,43 @@
+.swipe-gallery {
+  display: none;
+}
+@media (max-width: 699px) {
+  .swipe-gallery {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--soft) var(--surface);
+    border-radius: 8px;
+    padding-bottom: 8px;
+  }
+  .swipe-gallery > img {
+    flex: 0 0 92%;
+    width: 92%;
+    min-width: 0;
+    height: 340px;
+    object-fit: contain;
+    background: var(--surface);
+    border-radius: 6px;
+    scroll-snap-align: start;
+  }
+  .desktop-project-photos {
+    display: none;
+  }
+  .case-study .case-desktop-lead,
+  .case-study .case-gallery {
+    display: none;
+  }
+  .case-study main > .swipe-gallery {
+    margin: 8px var(--gutter) 32px;
+  }
+  .case-study main > .swipe-gallery > img {
+    height: min(60svh, 520px);
+  }
+  .work-mobile .swipe-gallery > img {
+    height: clamp(220px, 68vw, 340px);
+    object-fit: cover;
+  }
+}

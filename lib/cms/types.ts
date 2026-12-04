@@ -9,6 +9,7 @@ export type CmsProject = Project & {
   body: string[];
   seoTitle?: string;
   seoDescription?: string;
+  video?: string;
 };
 export type ClientLogo = {
   id: string;

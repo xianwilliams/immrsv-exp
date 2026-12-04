@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { CmsProject, FeaturedSlide, SiteSettings } from "@/lib/cms/types";
 import type { ProjectImage } from "@/lib/project-galleries";
 import { Arrow, Brand } from "./site-ui";
+import { SwipeGallery } from "./swipe-gallery";
 import { ImageViewer } from "./image-viewer";
 import { ThemeToggle } from "./theme-toggle";
 import { ProjectBanner } from "./project-banner";
@@ -62,13 +63,6 @@ export function CaseStudy({
           ↗
         </span>
       </button>
-      <figcaption>
-        <span className="mono">
-          {String(index + 1).padStart(2, "0")} /{" "}
-          {String(images.length).padStart(2, "0")}
-        </span>
-        {images[index].caption}
-      </figcaption>
     </figure>
   );
   return (
@@ -94,7 +88,13 @@ export function CaseStudy({
         </div>
       </header>
       <main>
-        {images.length > 0 && photo(0, true)}
+        <div className="case-desktop-lead">
+          {images.length > 0 && photo(0, true)}
+        </div>
+        <SwipeGallery
+          images={images}
+          label={`${project.client} project photos`}
+        />
         <section className="case-story" id="project-story">
           <div className="case-title">
             <p className="mono">{project.category}</p>
@@ -116,6 +116,23 @@ export function CaseStudy({
             {project.credit && <p className="case-credit">{project.credit}</p>}
           </div>
         </section>
+        {project.video && (
+          <section
+            className="case-video"
+            aria-label={`${project.client} activation video`}
+          >
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={project.cover.src}
+              aria-label={`${project.title} — activation film`}
+            >
+              <source src={project.video} type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+          </section>
+        )}
         <section
           className="case-gallery"
           aria-label={`${project.client} full project gallery`}

@@ -58,6 +58,10 @@ export function Services({ content }: { content: Homepage["services"] }) {
             key={`${service.title}-${index}`}
             name="services"
             open={index === 0}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse")
+                event.currentTarget.open = true;
+            }}
           >
             <summary>
               <span className="service-label">

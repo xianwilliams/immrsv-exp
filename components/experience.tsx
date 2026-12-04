@@ -10,11 +10,9 @@ import { Arrow, Brand, Close } from "./site-ui";
 import Link from "next/link";
 import { ProjectGallery } from "./project-gallery";
 import { ProjectPhotos } from "./project-photos";
-import { HeroCarousel } from "./hero-carousel";
 import { Services } from "./services";
 import { ThemeToggle } from "./theme-toggle";
 import {
-  featuredSlides,
   type ClientLogo,
   type CmsProject,
   type SiteContent,
@@ -115,90 +113,26 @@ function ProjectDialog({
 }
 
 function ClientMarks({ clients }: { clients: ClientLogo[] }) {
-  const [active, setActive] = useState<string | null>(null);
   return (
     <div className="client-marks">
-      {clients.map((client, index) => {
-        const images = (
-          <>
+      {clients.map((client) => (
+        <div
+          className="client-mark"
+          key={client.id}
+          data-brand={client.projectId || client.id}
+        >
+          <span className="client-logo-button">
             <img
               className="client-logo-mono"
               src={client.monochromeLogo || client.logo}
-              alt=""
+              alt={client.name}
               width={200}
               height={100}
               loading="lazy"
             />
-            <img
-              className="client-logo-color"
-              src={client.logo}
-              alt=""
-              width={200}
-              height={100}
-              loading="lazy"
-            />
-          </>
-        );
-        const label = client.previewTitle
-          ? `${client.name}: ${client.previewTitle}`
-          : client.name;
-        return (
-          <div
-            className={`client-mark ${active === client.id ? "is-previewing" : ""}`}
-            key={client.id}
-            data-brand={client.projectId || client.id}
-            onMouseEnter={() => setActive(client.id)}
-            onMouseLeave={() => setActive(null)}
-            onFocus={() => setActive(client.id)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget))
-                setActive(null);
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setActive(null);
-            }}
-          >
-            {client.projectId ? (
-              <Link
-                href={`/work/${client.projectId}`}
-                className="client-logo-button"
-                aria-label={label}
-                aria-controls={
-                  client.previewImage ? `brand-preview-${index}` : undefined
-                }
-              >
-                {images}
-              </Link>
-            ) : (
-              <span
-                className="client-logo-button"
-                role="img"
-                aria-label={label}
-                tabIndex={client.previewImage ? 0 : undefined}
-              >
-                {images}
-              </span>
-            )}
-            {client.previewImage && (
-              <div
-                className="client-event-preview"
-                id={`brand-preview-${index}`}
-                aria-hidden={active !== client.id}
-              >
-                <img
-                  src={client.previewImage.src}
-                  alt=""
-                  width={320}
-                  height={320}
-                  loading="lazy"
-                  style={{ objectPosition: client.previewImage.position }}
-                />
-                {client.previewTitle && <p>{client.previewTitle}</p>}
-              </div>
-            )}
-          </div>
-        );
-      })}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -212,7 +146,6 @@ export default function Experience({ content }: { content: SiteContent }) {
   const navigation = settings.navigation.filter((item) =>
     sections.some((section) => section.section === item.section),
   );
-  const slides = featuredSlides(content);
   const projects = home.work.featuredProjects.flatMap((id) => {
     const project = content.projects.find((entry) => entry.id === id);
     return project ? [project] : [];
@@ -270,18 +203,6 @@ export default function Experience({ content }: { content: SiteContent }) {
             )
             .to(intro.current, { autoAlpha: 0, duration: 0.3 }, 1.35);
         }
-        if (home.heroProjects.length)
-          ScrollTrigger.create({
-            trigger: ".hero",
-            start: "top top",
-            end: () =>
-              "+=" +
-              root.current!.querySelector<HTMLElement>(".hero")!.offsetHeight,
-            pin: true,
-            pinSpacing: false,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          });
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
           gsap.from(element, {
             y: 24,
@@ -306,7 +227,7 @@ export default function Experience({ content }: { content: SiteContent }) {
       });
       return () => mm.revert();
     }, root);
-    // Restore a case-study anchor after the hero pin and local fonts settle.
+    // Restore a case-study anchor after local fonts settle.
     // ScrollTrigger's initial refresh can otherwise reset the browser's jump.
     let cancelled = false;
     let anchorFrame = 0;
@@ -366,10 +287,7 @@ export default function Experience({ content }: { content: SiteContent }) {
           <Brand />
         </div>
       </div>
-      <header
-        className={`hero${slides.length ? "" : " hero--no-media"}`}
-        id="home"
-      >
+      <header className="hero site-header" id="home">
         <nav className="hero-nav" aria-label="Main navigation">
           <a
             href="#home"
@@ -425,11 +343,6 @@ export default function Experience({ content }: { content: SiteContent }) {
           </nav>
         )}
         <h1 className="sr-only">{settings.seoTitle}</h1>
-        <HeroCarousel
-          key={slides.map((slide) => slide.project.id).join("|")}
-          slides={slides}
-          paused={!!selectedProject}
-        />
       </header>
       <main className="home-content">
         {sections.map(({ section }) => (
@@ -444,44 +357,22 @@ export default function Experience({ content }: { content: SiteContent }) {
                   className={`about-layout${home.about.photos.length ? "" : " about-layout--text-only"}`}
                   data-reveal
                 >
-                  <h2 id="about-title">
-                    <TypedHeading>
-                      {contentLines(home.about.title)}
-                      {home.about.emphasis && (
-                        <>
-                          <br />
-                          <em>{contentLines(home.about.emphasis)}</em>
-                        </>
-                      )}
-                    </TypedHeading>
-                  </h2>
-                  {home.about.photos.length > 0 && (
-                    <figure className="about-photos">
-                      <div
-                        className="about-people"
-                        style={{
-                          gridTemplateColumns: `repeat(${Math.min(home.about.photos.length, 3)}, minmax(0, 1fr))`,
-                        }}
-                      >
-                        {home.about.photos.map((image, index) => (
-                          <img
-                            key={`${image.src}-${index}`}
-                            src={image.src}
-                            alt={image.alt}
-                            width={image.width}
-                            height={image.height}
-                            loading="lazy"
-                            style={{ objectPosition: image.position }}
-                          />
-                        ))}
-                      </div>
-                      {home.about.caption && (
-                        <figcaption className="mono">
-                          {home.about.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  )}
+                  <div className="about-heading">
+                    <h2 id="about-title">
+                      <TypedHeading>
+                        {contentLines(home.about.title)}
+                        {home.about.emphasis && (
+                          <>
+                            <br />
+                            <em>{contentLines(home.about.emphasis)}</em>
+                          </>
+                        )}
+                      </TypedHeading>
+                    </h2>
+                    {home.about.caption && (
+                      <p className="mono about-caption">{home.about.caption}</p>
+                    )}
+                  </div>
                   <div className="about-copy">
                     {home.about.paragraphs.map((paragraph, index) => (
                       <p key={index}>{paragraph}</p>
@@ -528,18 +419,10 @@ export default function Experience({ content }: { content: SiteContent }) {
               </section>
             )}
             {section === "work" && (
-              <ProjectGallery
-                projects={projects}
-                content={home.work}
-                onOpen={openProject}
-              />
+              <ProjectGallery projects={projects} onOpen={openProject} />
             )}
             {section === "contact" && (
-              <ContactSection
-                content={home.contact}
-                settings={settings}
-                slides={slides}
-              />
+              <ContactSection content={home.contact} settings={settings} />
             )}
           </Fragment>
         ))}

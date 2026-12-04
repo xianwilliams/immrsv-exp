@@ -85,7 +85,6 @@ export function ImageViewer({
               {String(current + 1).padStart(2, "0")} /{" "}
               {String(images.length).padStart(2, "0")}
             </span>
-            {photo.caption}
           </p>
         </Dialog.Content>
       </Dialog.Portal>

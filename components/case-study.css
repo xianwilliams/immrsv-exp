@@ -348,3 +348,22 @@
   color: var(--soft);
   margin-top: 22px;
 }
+
+.case-video {
+  margin: 0 var(--gutter) 64px;
+  display: flex;
+  justify-content: center;
+}
+.case-video video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(78svh, 850px);
+  border-radius: 12px;
+  background: #111;
+}
+@media (max-width: 699px) {
+  .case-video {
+    margin-bottom: 32px;
+  }
+}

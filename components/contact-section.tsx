@@ -2,19 +2,16 @@
 import { useRef, useState, type FormEvent } from "react";
 import { submitInquiry } from "@/lib/inquiry";
 import { Arrow } from "./site-ui";
-import { ContactSlideshow } from "./contact-slideshow";
 import "./contact-section.css";
-import type { FeaturedSlide, Homepage, SiteSettings } from "@/lib/cms/types";
+import type { Homepage, SiteSettings } from "@/lib/cms/types";
 import { contentLines } from "./content-lines";
 
 export function ContactSection({
   content,
   settings,
-  slides,
 }: {
   content: Homepage["contact"];
   settings: SiteSettings;
-  slides: FeaturedSlide[];
 }) {
   // Web3Forms' submission key is public by design; it identifies the recipient.
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || "";
@@ -52,10 +49,6 @@ export function ContactSection({
       id="contact"
       aria-labelledby="contact-title"
     >
-      <ContactSlideshow
-        key={slides.map((slide) => slide.project.id).join("|")}
-        slides={slides}
-      />
       <div className="embedded-contact-form contact-form">
         <span className="mono">{content.eyebrow}</span>
         <h2 id="contact-title">{contentLines(content.title)}</h2>
@@ -106,7 +99,7 @@ export function ContactSection({
                 required
                 maxLength={5000}
                 rows={4}
-                placeholder="Tell us about the idea, the project, or what you need."
+                placeholder="Tell us about the idea, the project, or what you need. We’ll get back to you soon."
               />
             </label>
             <div className="honeypot" aria-hidden="true">

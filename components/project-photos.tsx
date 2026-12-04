@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ProjectImage } from "@/lib/project-galleries";
 import { AccordionGallery } from "./accordion-gallery";
+import { SwipeGallery } from "./swipe-gallery";
 import { ImageViewer } from "./image-viewer";
 import "./project-photos.css";
 
@@ -69,57 +70,59 @@ export function ProjectPhotos({
           setFocused(false);
       }}
     >
-      <AccordionGallery
-        images={images}
-        active={current}
-        onActiveChange={setActive}
-        onSelect={open}
-        adaptToImage
-      />
-      <div className="project-photo-caption">
-        <span className="mono">
-          {String(current + 1).padStart(2, "0")} /{" "}
-          {String(images.length).padStart(2, "0")}
-        </span>
-        <p aria-live={playing ? "off" : "polite"}>{images[current].caption}</p>
-        {images.length > 1 && (
-          <div className="accordion-controls">
-            <button
-              aria-label="Previous accordion image"
-              onClick={() => {
-                setPlaying(false);
-                setActive((i) => (i - 1 + images.length) % images.length);
-              }}
-            >
-              ←
-            </button>
-            <button
-              aria-label={
-                playing ? "Pause project slideshow" : "Play project slideshow"
-              }
-              aria-pressed={playing}
-              onClick={() => {
-                if (!playing) {
-                  setHovered(false);
-                  setFocused(false);
+      <div className="desktop-project-photos">
+        <AccordionGallery
+          images={images}
+          active={current}
+          onActiveChange={setActive}
+          onSelect={open}
+          adaptToImage
+        />
+        <div className="project-photo-caption">
+          <span className="mono">
+            {String(current + 1).padStart(2, "0")} /{" "}
+            {String(images.length).padStart(2, "0")}
+          </span>
+          {images.length > 1 && (
+            <div className="accordion-controls">
+              <button
+                aria-label="Previous accordion image"
+                onClick={() => {
+                  setPlaying(false);
+                  setActive((i) => (i - 1 + images.length) % images.length);
+                }}
+              >
+                ←
+              </button>
+              <button
+                aria-label={
+                  playing ? "Pause project slideshow" : "Play project slideshow"
                 }
-                setPlaying((value) => !value);
-              }}
-            >
-              {playing ? "Ⅱ" : "▷"}
-            </button>
-            <button
-              aria-label="Next accordion image"
-              onClick={() => {
-                setPlaying(false);
-                setActive((i) => (i + 1) % images.length);
-              }}
-            >
-              →
-            </button>
-          </div>
-        )}
+                aria-pressed={playing}
+                onClick={() => {
+                  if (!playing) {
+                    setHovered(false);
+                    setFocused(false);
+                  }
+                  setPlaying((value) => !value);
+                }}
+              >
+                {playing ? "Ⅱ" : "▷"}
+              </button>
+              <button
+                aria-label="Next accordion image"
+                onClick={() => {
+                  setPlaying(false);
+                  setActive((i) => (i + 1) % images.length);
+                }}
+              >
+                →
+              </button>
+            </div>
+          )}
+        </div>
       </div>
+      <SwipeGallery images={images} label={`${client} project photos`} />
       <ImageViewer
         images={images}
         index={viewer}

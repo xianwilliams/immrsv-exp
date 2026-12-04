@@ -53,3 +53,7 @@
     margin-left: auto;
   }
 }
+.project-photo-caption {
+  justify-content: space-between;
+  min-height: 58px;
+}
