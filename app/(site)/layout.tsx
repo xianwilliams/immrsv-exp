@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import localFont from "next/font/local";
 import { getSiteContent } from "@/lib/cms/server";
+import { SiteAnalytics } from "@/components/site-analytics";
 import "../globals.css";
 import "@/components/page-frame.css";
 
@@ -57,7 +58,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="page-frame">{children}</div>
+        <SiteAnalytics>
+          <div className="page-frame">{children}</div>
+        </SiteAnalytics>
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ import { Brand } from "./site-ui";
 import "./site-footer.css";
 import type { SiteSettings } from "@/lib/cms/types";
 import { contentLines } from "./content-lines";
+import { AnalyticsChoices } from "./site-analytics";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   return (
@@ -106,6 +107,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </a>
         </div>
       </div>
+      <AnalyticsChoices />
     </footer>
   );
 }

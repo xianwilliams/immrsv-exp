@@ -65,9 +65,9 @@ Nick’s form key is configured in the existing immrsv-exp Vercel project. No re
 
 ## Launch discussion still to resolve
 
-Nick’s “what data can I see?” likely means visitor counts, traffic sources, popular pages, and inquiry reporting. This is an interpretation of his question. No visitor analytics integration is currently configured. The free Google Analytics setup under Fruitstand is paused at the terms-acceptance step pending user approval.
+Nick clarified that occasional visitor stats would be useful, while reliable inquiry delivery is his priority. At the user's request, free Google Analytics has now been configured in a dedicated IMMRSV account under Fruitstand, with the permanent domain as the stream URL and reporting on the existing Vercel review site. See `docs/analytics-handoff.md` for account details, consent behavior, verification, and handoff.
 
-His Google Suite question is separate from the visual revisions. At launch, confirm whether he means receiving form emails in Gmail, retaining his domain’s Google Workspace email, analytics access, or another integration. Review and preserve existing email DNS settings during the domain cutover. Use Nick’s Web3Forms recipient key and verify real delivery to his inbox before launch. No email-account, DNS, or tracking changes were made in this revision.
+His Google Suite question is separate from the visual revisions. Review and preserve existing email DNS settings during the domain cutover. Nick’s Web3Forms recipient key is configured; verify real delivery to his inbox after the review email has been sent and before launch. No email-account or DNS changes were made. Analytics does not confirm email delivery.
 
 Nick has chosen agency-managed ongoing updates. Existing internal Studio access is retained. No client account invitation or new billing arrangement was created.
 

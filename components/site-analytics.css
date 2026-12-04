@@ -1,0 +1,60 @@
+.analytics-notice {
+  position: fixed;
+  z-index: 5000;
+  bottom: 20px;
+  left: 20px;
+  width: min(460px, calc(100% - 40px));
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 40px #0002;
+  font-size: 13px;
+}
+.analytics-notice .analytics-notice-title {
+  font-size: 11px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.analytics-notice a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.analytics-notice-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.analytics-notice-actions button {
+  flex: 1;
+  min-height: 42px;
+  padding: 9px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  font-size: 12px;
+}
+.analytics-notice-actions button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.analytics-choices {
+  display: block;
+  position: relative;
+  margin-top: 6px;
+  padding: 6px 0;
+  background: transparent;
+  color: inherit;
+  font-size: 10px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 699px) {
+  .analytics-choices { margin-inline: auto; }
+}
